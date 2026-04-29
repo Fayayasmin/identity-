@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — DRESSIFY{% endblock %}
+{% block head %}
+<style>
+.admin-page{max-width:1000px;margin:0 auto;padding:32px 24px;}
+.admin-top{margin-bottom:28px;}
+.admin-top h1{font-size:1.45rem;font-weight:800;color:var(--brown-dk);
+  opacity:0;animation:fadeInUp 0.5s ease forwards;}
+.admin-top p{color:var(--muted);font-size:0.86rem;margin-top:3px;
+  opacity:0;animation:fadeInUp 0.5s ease 0.1s forwards;}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;}
+.stat-card{background:white;border-radius:13px;box-shadow:var(--shadow);padding:20px 22px;
+  opacity:0;animation:fadeInUp 0.5s ease forwards;
+  transition:transform var(--trans),box-shadow var(--trans);}
+.stat-card:nth-child(1){animation-delay:0.2s;}
+.stat-card:nth-child(2){animation-delay:0.3s;}
+.stat-card:nth-child(3){animation-delay:0.4s;}
+.stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.stat-card .snum{font-size:2rem;font-weight:900;color:var(--brown);
+  transition:transform var(--trans);}
+.stat-card:hover .snum{transform:scale(1.05);}
+.stat-card .slbl{font-size:0.82rem;color:var(--muted);margin-top:3px;}
+.del-btn{background:#e74c3c;color:white;border:none;padding:6px 13px;
+  border-radius:7px;font-size:0.8rem;font-weight:600;cursor:pointer;
+  text-decoration:none;transition:all 0.18s;}
+.del-btn:hover{background:#c0392b;transform:translateY(-2px);box-shadow:0 4px 12px rgba(231,76,60,0.3);}
+@media(max-width:640px){.stats-row{grid-template-columns:1fr 1fr;}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="admin-page">
+  <div class="admin-top">
+    <h1> Admin Dashboard</h1>
+    <p>Identity & Access Management — DRESSIFY</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="snum">{{ users|length }}</div>
+      <div class="slbl"> Total Users</div>
+    </div>
+    <div class="stat-card">
+      <div class="snum">{{ prod_count }}</div>
+      <div class="slbl"> Total Products</div>
+    </div>
+    <div class="stat-card">
+      <div class="snum">{{ order_count }}</div>
+      <div class="slbl"> Total Orders</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>User ID</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td style="color:var(--muted);">{{ u.id }}</td>
+          <td><strong>{{ u.user_id }}</strong></td>
+          <td style="color:var(--muted);">{{ u.email }}</td>
+          <td>
+            <span class="badge badge-{{ u.role }}">{{ u.role }}</span>
+          </td>
+          <td>
+            <a href="/delete_user/{{ u.id }}" class="del-btn" onclick="return confirm('Delete user {{ u.user_id }}?')">🗑️ Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

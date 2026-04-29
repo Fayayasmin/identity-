@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}My Orders — DRESSIFY{% endblock %}
+{% block head %}
+<style>
+.orders-page{max-width:740px;margin:0 auto;padding:32px 24px;}
+.orders-page h1{font-size:1.45rem;font-weight:800;color:var(--brown-dk);margin-bottom:22px;
+  opacity:0;animation:fadeInUp 0.5s ease forwards;}
+.order-card{background:white;border-radius:13px;box-shadow:var(--shadow);
+  padding:20px 22px;margin-bottom:14px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:box-shadow var(--trans),transform var(--trans);
+  opacity:0;animation:fadeInUp 0.5s ease forwards;}
+.order-card:nth-child(2){animation-delay:0.1s;}
+.order-card:nth-child(3){animation-delay:0.2s;}
+.order-card:nth-child(4){animation-delay:0.3s;}
+.order-card:hover{box-shadow:0 10px 32px rgba(139,111,71,0.2);transform:translateX(4px);}
+.oid{font-size:0.8rem;color:var(--muted);margin-bottom:3px;}
+.ototal{font-size:1.15rem;font-weight:800;color:var(--brown);
+  transition:transform var(--trans);}
+.order-card:hover .ototal{transform:scale(1.05);}
+.status-ok{background:#e8f5e9;color:#27ae60;
+  padding:5px 13px;border-radius:20px;font-size:0.78rem;font-weight:700;
+  transition:transform var(--trans);}
+.status-ok:hover{transform:scale(1.05);}
+.empty-ord{text-align:center;padding:56px;background:white;
+  border-radius:16px;box-shadow:var(--shadow);
+  opacity:0;animation:fadeInUp 0.6s ease forwards;}
+</style>
+{% endblock %}
+{% block content %}
+<div class="orders-page">
+  <h1>📦 My Orders</h1>
+  {% if orders %}
+  {% for o in orders %}
+  <div class="order-card">
+    <div>
+      <div class="oid">Order #{{ o.id }}</div>
+      <div class="ototal">₹{{ o.total }}</div>
+    </div>
+    <span class="status-ok">✅ Completed</span>
+  </div>
+  {% endfor %}
+  {% else %}
+  <div class="empty-ord">
+    <div style="font-size:3rem;margin-bottom:12px;">📦</div>
+    <h3 style="color:var(--brown-dk);margin-bottom:7px;">No orders yet</h3>
+    <p style="color:var(--muted);margin-bottom:22px;">Your completed orders will appear here.</p>
+    <a href="/dashboard" class="btn btn-primary">Start Shopping</a>
+  </div>
+  {% endif %}
+  <div style="margin-top:14px;">
+    <a href="/dashboard" class="btn btn-outline btn-sm">← Continue Shopping</a>
+  </div>
+</div>
+{% endblock %}

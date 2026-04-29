@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Login — DRESSIFY{% endblock %}
+{% block head %}
+<style>
+.auth-wrap{min-height:calc(100vh - 62px);display:flex;align-items:center;
+  justify-content:center;padding:40px 20px;
+  background:linear-gradient(135deg,#2d1e0e,#5a4630,#8b6f47);
+  position:relative;overflow:hidden;}
+.auth-wrap::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 20% 30%,rgba(212,184,150,0.12) 0%,transparent 50%),
+              radial-gradient(ellipse at 80% 70%,rgba(139,111,71,0.08) 0%,transparent 50%);}
+.auth-box{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-border);border-radius:20px;padding:42px 38px;
+  width:100%;max-width:410px;box-shadow:0 24px 64px rgba(0,0,0,0.28);
+  opacity:0;animation:fadeInUp 0.6s ease forwards;}
+.auth-logo{text-align:center;margin-bottom:26px;}
+.auth-logo .logo{font-size:1.75rem;font-weight:900;color:var(--brown);letter-spacing:3px;
+  transition:transform var(--trans),text-shadow var(--trans);}
+.auth-logo:hover .logo{transform:scale(1.03);text-shadow:0 0 20px rgba(139,111,71,0.4);}
+.auth-logo p{font-size:0.83rem;color:var(--muted);margin-top:3px;}
+.auth-box h2{font-size:1.35rem;font-weight:700;color:var(--text);margin-bottom:22px;
+  opacity:0;animation:fadeInUp 0.5s ease 0.2s forwards;}
+.err{background:#fff0ee;border:1px solid #e74c3c;border-radius:8px;
+  padding:9px 13px;color:#c0392b;font-size:0.83rem;margin-bottom:14px;
+  display:flex;align-items:center;gap:7px;opacity:0;animation:shake 0.4s ease;
+  animation-delay:0.3s;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+.auth-foot{text-align:center;margin-top:18px;font-size:0.86rem;color:var(--muted);}
+.auth-foot a{color:var(--brown);font-weight:600;text-decoration:none;transition:all var(--trans);}
+.auth-foot a:hover{text-decoration:underline;color:var(--brown-dk);}
+.info-note{margin-top:18px;background:var(--brown-lt);border-radius:9px;
+  padding:11px 13px;font-size:0.77rem;color:var(--muted);
+  opacity:0;animation:fadeIn 0.5s ease 0.5s forwards;}
+.form-group{opacity:0;animation:fadeInUp 0.5s ease forwards;}
+.form-group:nth-child(1){animation-delay:0.25s;}
+.form-group:nth-child(2){animation-delay:0.35s;}
+.form-group button{opacity:0;animation:fadeInUp 0.5s ease 0.45s forwards;}
+</style>
+{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="logo">DRESSIFY</div>
+      <p>Secure Fashion Shopping</p>
+    </div>
+    <h2>Welcome back 👋</h2>
+    {% if error %}<div class="err">⚠️ {{ error }}</div>{% endif %}
+    <form method="POST" action="/login">
+      <div class="form-group">
+        <label>User ID</label>
+        <input type="text" name="user_id" class="form-control" placeholder="Enter your user ID" required autofocus>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-top:6px;">Sign In →</button>
+    </form>
+    <div class="auth-foot">Don't have an account? <a href="/register">Register here</a></div>
+    <div class="info-note">🔒 Passwords are hashed with <strong>bcrypt</strong>. An OTP will be sent to your email for two-factor verification after login.</div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed — DRESSIFY{% endblock %}
+{% block head %}
+<style>
+.confirm-page{min-height:72vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;
+  background:linear-gradient(135deg,#2d1e0e,#5a4630,#8b6f47);
+  position:relative;overflow:hidden;}
+.confirm-page::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(212,184,150,0.1) 0%,transparent 60%);}
+.confirm-box{background:white;border-radius:20px;box-shadow:0 12px 48px rgba(0,0,0,0.22);
+  padding:52px 42px;max-width:470px;width:100%;text-align:center;
+  position:relative;z-index:1;
+  opacity:0;animation:fadeInUp 0.6s ease forwards;}
+.confetti{position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--brown),var(--brown-md),var(--brown));
+  border-radius:20px 20px 0 0;}
+.confirm-icon{font-size:4rem;margin-bottom:14px;
+  animation:pulse 1.5s ease infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.confirm-box h2{font-size:1.65rem;font-weight:800;color:var(--brown-dk);margin-bottom:8px;
+  opacity:0;animation:fadeInUp 0.5s ease 0.2s forwards;}
+.confirm-box p{color:var(--muted);margin-bottom:20px;line-height:1.7;font-size:0.92rem;
+  opacity:0;animation:fadeInUp 0.5s ease 0.3s forwards;}
+.confirm-amount{background:var(--brown-lt);border-radius:11px;padding:18px;margin-bottom:26px;
+  opacity:0;animation:fadeInUp 0.5s ease 0.4s forwards;}
+.confirm-amount .albl{font-size:0.8rem;color:var(--muted);margin-bottom:3px;}
+.confirm-amount .aprs{font-size:2rem;font-weight:900;color:var(--brown);
+  transition:transform var(--trans);}
+.confirm-amount:hover .aprs{transform:scale(1.05);}
+.confirm-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeInUp 0.5s ease 0.5s forwards;}
+</style>
+{% endblock %}
+{% block content %}
+<div class="confirm-page">
+  <div class="confirm-box">
+    <div class="confetti"></div>
+    <div class="confirm-icon">🎉</div>
+    <h2>Order Confirmed!</h2>
+    <p>Thank you for shopping with DRESSIFY. Your order has been placed and will be processed shortly.</p>
+    <div class="confirm-amount">
+      <div class="albl">Amount Paid</div>
+      <div class="aprs">₹{{ total }}</div>
+    </div>
+    <div class="confirm-btns">
+      <a href="/orders" class="btn btn-primary">📦 My Orders</a>
+      <a href="/dashboard" class="btn btn-outline">Continue Shopping</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

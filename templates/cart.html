@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}My Cart — DRESSIFY{% endblock %}
+{% block head %}
+<style>
+.cart-page{max-width:880px;margin:0 auto;padding:34px 24px;}
+.cart-page h1{font-size:1.45rem;font-weight:800;color:var(--brown-dk);margin-bottom:22px;
+  opacity:0;animation:fadeInUp 0.5s ease forwards;}
+.cart-item{background:white;border-radius:14px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:18px;padding:15px 18px;margin-bottom:14px;
+  transition:box-shadow var(--trans),transform var(--trans);
+  opacity:0;animation:fadeInUp 0.5s ease forwards;}
+.cart-item:nth-child(2){animation-delay:0.1s;}
+.cart-item:nth-child(3){animation-delay:0.2s;}
+.cart-item:nth-child(4){animation-delay:0.3s;}
+.cart-item:nth-child(5){animation-delay:0.4s;}
+.cart-item:hover{box-shadow:0 10px 32px rgba(139,111,71,0.2);transform:translateX(4px);}
+.cart-item img{width:78px;height:78px;object-fit:cover;border-radius:9px;
+  background:var(--cream);flex-shrink:0;transition:transform var(--trans);}
+.cart-item:hover img{transform:scale(1.05);}
+.ci-info{flex:1;}
+.ci-info h4{font-size:0.97rem;font-weight:700;color:var(--text);transition:color var(--trans);}
+.cart-item:hover .ci-info h4{color:var(--brown);}
+.ci-info .price{font-size:1.05rem;font-weight:800;color:var(--brown);margin-top:3px;
+  transition:transform var(--trans);}
+.cart-item:hover .ci-info .price{transform:scale(1.05);}
+.ci-info .cat{font-size:0.76rem;color:var(--muted);margin-top:2px;}
+.order-sum{background:white;border-radius:14px;box-shadow:var(--shadow);
+  padding:22px;margin-top:22px;
+  opacity:0;animation:fadeInUp 0.5s ease 0.3s forwards;}
+.order-sum h3{font-size:0.97rem;font-weight:700;color:var(--brown-dk);
+  margin-bottom:15px;padding-bottom:11px;border-bottom:1px solid #f0ebe3;}
+.sum-row{display:flex;justify-content:space-between;
+  margin-bottom:10px;font-size:0.9rem;color:var(--muted);}
+.sum-total{display:flex;justify-content:space-between;font-size:1.08rem;
+  font-weight:800;color:var(--text);padding-top:11px;
+  border-top:2px solid var(--brown-lt);margin-top:3px;}
+.empty-cart{text-align:center;padding:56px;background:white;
+  border-radius:16px;box-shadow:var(--shadow);
+  opacity:0;animation:fadeInUp 0.6s ease forwards;}
+</style>
+{% endblock %}
+{% block content %}
+<div class="cart-page">
+  <h1>🛒 My Cart — {{ products|length }} items</h1>
+  {% if products %}
+  {% for p in products %}
+  <div class="cart-item">
+    <img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.name }}">
+    <div class="ci-info">
+      <h4>{{ p.name }}</h4>
+      <div class="price">₹{{ p.price }}</div>
+      <div class="cat">{{ p.category | capitalize }}</div>
+    </div>
+    <a href="/remove_from_cart/{{ p.id }}" class="btn btn-danger btn-sm">Remove</a>
+  </div>
+  {% endfor %}
+  <div class="order-sum">
+    <h3>Order Summary</h3>
+    <div class="sum-row"><span>Subtotal</span><span>₹{{ total }}</span></div>
+    <div class="sum-row"><span>Delivery</span><span style="color:green;font-weight:600;">FREE</span></div>
+    <div class="sum-total"><span>Total</span><span style="color:var(--brown);">₹{{ total }}</span></div>
+    <a href="/buy" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-top:18px;">Proceed to Checkout →</a>
+  </div>
+  {% else %}
+  <div class="empty-cart">
+    <div style="font-size:3.5rem;margin-bottom:14px;">🛒</div>
+    <h3 style="color:var(--brown-dk);margin-bottom:7px;">Your cart is empty</h3>
+    <p style="color:var(--muted);margin-bottom:22px;">Add some products to get started!</p>
+    <a href="/dashboard" class="btn btn-primary">Continue Shopping</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

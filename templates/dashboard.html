@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — DRESSIFY{% endblock %}
+{% block head %}
+<style>
+.dash-hero{background:linear-gradient(135deg,var(--brown-dk),var(--brown));
+  padding:44px 48px;color:white;text-align:center;position:relative;overflow:hidden;}
+.dash-hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 100%,rgba(212,184,150,0.15) 0%,transparent 60%);}
+.dash-hero > *{position:relative;z-index:1;
+  opacity:0;animation:fadeInUp 0.6s ease forwards;}
+.dash-hero h1{font-size:1.75rem;font-weight:800;}
+.dash-hero p{opacity:0.78;margin-top:5px;font-size:0.93rem;}
+.cat-strip{display:flex;gap:10px;justify-content:center;
+  padding:26px 48px 6px;flex-wrap:wrap;}
+.cat-pill{padding:9px 22px;border-radius:28px;font-weight:600;font-size:0.87rem;
+  text-decoration:none;transition:all 0.2s;background:white;
+  color:var(--brown-dk);box-shadow:0 2px 8px rgba(139,111,71,0.1);
+  opacity:0;animation:fadeInUp 0.5s ease forwards;}
+.cat-pill:nth-child(1){animation-delay:0.2s;}
+.cat-pill:nth-child(2){animation-delay:0.3s;}
+.cat-pill:nth-child(3){animation-delay:0.4s;}
+.cat-pill:hover{background:var(--brown);color:white;transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(139,111,71,0.25);}
+.prod-sec{padding:22px 48px 52px;}
+.prod-sec h2{font-size:1.1rem;font-weight:700;color:var(--brown-dk);margin-bottom:18px;
+  opacity:0;animation:fadeInUp 0.5s ease 0.3s forwards;}
+@media(max-width:768px){
+  .dash-hero,.cat-strip,.prod-sec{padding:26px 18px;}
+}
+</style>
+{% endblock %}
+{% block content %}
+<div class="dash-hero">
+  <h1>Welcome back, {{ session.user }} 👋</h1>
+  <p>Explore the latest Men, Women & Kids fashion collections</p>
+</div>
+
+<div class="cat-strip">
+  <a href="/category/Men" class="cat-pill">👔 Men</a>
+  <a href="/category/Women" class="cat-pill">👗 Women</a>
+  <a href="/category/Kids" class="cat-pill">🧒 Kids</a>
+</div>
+
+<div class="prod-sec">
+  <h2>All Products — {{ products|length }} items</h2>
+  {% if products %}
+  <div class="products-grid">
+    {% for p in products %}
+    <div class="product-card">
+      <div class="img-wrap">
+        <img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.name }}">
+      </div>
+      <div class="card-body">
+        <h4>{{ p.name }}</h4>
+        <div class="price">₹{{ p.price }} <span>/ item</span></div>
+        <a href="/add_to_cart/{{ p.id }}" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">🛒 Add to Cart</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div style="text-align:center;padding:56px;background:white;border-radius:16px;box-shadow:var(--shadow);">
+    <div style="font-size:3rem;margin-bottom:12px;">🛍️</div>
+    <h3 style="color:var(--brown-dk);margin-bottom:6px;">No products yet</h3>
+    <p style="color:var(--muted);">Check back soon — sellers are adding new items.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

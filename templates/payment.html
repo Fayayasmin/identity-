@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Checkout — DRESSIFY{% endblock %}
+{% block head %}
+<style>
+.checkout-page{max-width:780px;margin:0 auto;padding:38px 24px;}
+.checkout-page h1{font-size:1.45rem;font-weight:800;color:var(--brown-dk);margin-bottom:26px;
+  opacity:0;animation:fadeInUp 0.5s ease forwards;}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.c-card{background:white;border-radius:14px;box-shadow:var(--shadow);overflow:hidden;
+  opacity:0;animation:fadeInUp 0.5s ease forwards;}
+.c-card:nth-child(1){animation-delay:0.15s;}
+.c-card:nth-child(2){animation-delay:0.25s;}
+.c-head{background:var(--brown);color:white;padding:15px 20px;
+  position:relative;overflow:hidden;}
+.c-head::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,rgba(255,255,255,0.3),transparent);}
+.c-head h3{font-size:0.93rem;font-weight:700;}
+.c-body{padding:20px;}
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.total-big{font-size:2rem;font-weight:900;color:var(--brown);margin:6px 0 14px;
+  transition:transform var(--trans);}
+.c-card:hover .total-big{transform:scale(1.03);}
+.sum-line{display:flex;justify-content:space-between;
+  font-size:0.87rem;margin-bottom:8px;color:var(--muted);}
+.sum-grand{display:flex;justify-content:space-between;
+  font-size:1rem;font-weight:800;color:var(--text);
+  padding-top:10px;border-top:2px solid var(--brown-lt);}
+.secure-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.spill{background:var(--brown-lt);color:var(--brown-dk);
+  border-radius:6px;padding:5px 10px;font-size:0.75rem;font-weight:600;
+  transition:transform var(--trans);}
+.spill:hover{transform:translateY(-2px);}
+@media(max-width:640px){.checkout-grid{grid-template-columns:1fr;}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="checkout-page">
+  <h1>💳 Checkout</h1>
+  <div class="checkout-grid">
+    <div class="c-card">
+      <div class="c-head"><h3>📋 Payment Details</h3></div>
+      <div class="c-body">
+        <form method="POST" action="/payment">
+          <div class="form-group">
+            <label>Cardholder Name</label>
+            <input type="text" class="form-control" placeholder="Full name on card" required>
+          </div>
+          <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" required>
+          </div>
+          <div class="input-row">
+            <div class="form-group">
+              <label>Expiry</label>
+              <input type="text" class="form-control" placeholder="MM/YY" maxlength="5" required>
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" class="form-control" placeholder="123" maxlength="3" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-top:6px;">🔒 Pay ₹{{ total }}</button>
+        </form>
+      </div>
+    </div>
+    <div class="c-card">
+      <div class="c-head"><h3>📦 Order Summary</h3></div>
+      <div class="c-body">
+        <p style="font-size:0.82rem;color:var(--muted);">Total Amount</p>
+        <div class="total-big">₹{{ total }}</div>
+        <div style="padding:11px 0;border-top:1px solid #f0ebe3;border-bottom:1px solid #f0ebe3;margin-bottom:11px;">
+          <div class="sum-line"><span>Subtotal</span><span>₹{{ total }}</span></div>
+          <div class="sum-line"><span>Shipping</span><span style="color:green;font-weight:600;">FREE</span></div>
+        </div>
+        <div class="sum-grand"><span>Grand Total</span><span style="color:var(--brown);">₹{{ total }}</span></div>
+        <div class="secure-pills">
+          <span class="spill">🔒 SSL Secured</span>
+          <span class="spill">✅ 100% Safe</span>
+        </div>
+        <a href="/cart" style="display:block;margin-top:14px;color:var(--muted);font-size:0.83rem;text-align:center;text-decoration:none;">← Back to Cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

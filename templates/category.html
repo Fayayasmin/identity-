@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ category }} Collection — DRESSIFY{% endblock %}
+{% block head %}
+<style>
+.cat-hero{background:linear-gradient(135deg,var(--brown-dk),var(--brown));
+  padding:38px 48px;color:white;position:relative;overflow:hidden;}
+.cat-hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(212,184,150,0.12) 0%,transparent 50%);}
+.cat-hero > *{position:relative;z-index:1;
+  opacity:0;animation:fadeInUp 0.6s ease forwards;}
+.cat-hero h1{font-size:1.65rem;font-weight:800;}
+.cat-hero p{opacity:0.75;margin-top:4px;font-size:0.9rem;}
+.cat-body{padding:28px 48px 52px;}
+.cat-body > div:first-child{opacity:0;animation:fadeInUp 0.5s ease forwards;}
+@media(max-width:768px){.cat-hero,.cat-body{padding:24px 18px;}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="cat-hero">
+  <h1>
+    {% if category == 'Men' %}👔{% elif category == 'Women' %}👗{% else %}🧒{% endif %}
+    {{ category }} Collection
+  </h1>
+  <p>{{ products|length }} products available</p>
+</div>
+<div class="cat-body">
+  <div style="margin-bottom:18px;">
+    <a href="/dashboard" class="btn btn-outline btn-sm">← All Products</a>
+  </div>
+  {% if products %}
+  <div class="products-grid">
+    {% for p in products %}
+    <div class="product-card">
+      <div class="img-wrap">
+        <img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.name }}">
+      </div>
+      <div class="card-body">
+        <h4>{{ p.name }}</h4>
+        <div class="price">₹{{ p.price }}</div>
+        <a href="/add_to_cart/{{ p.id }}" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">🛒 Add to Cart</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div style="text-align:center;padding:56px;background:white;border-radius:16px;box-shadow:var(--shadow);">
+    <div style="font-size:3rem;margin-bottom:12px;">🛍️</div>
+    <h3 style="color:var(--brown-dk);margin-bottom:6px;">No products in {{ category }} yet</h3>
+    <a href="/dashboard" class="btn btn-primary" style="margin-top:14px;display:inline-flex;">Browse All</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

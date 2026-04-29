@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Seller Dashboard — DRESSIFY{% endblock %}
+{% block head %}
+<style>
+.seller-page{max-width:1080px;margin:0 auto;padding:32px 24px;}
+.seller-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:26px;flex-wrap:wrap;gap:12px;}
+.seller-top h1{font-size:1.45rem;font-weight:800;color:var(--brown-dk);
+  opacity:0;animation:fadeInUp 0.5s ease forwards;}
+.seller-top p{color:var(--muted);font-size:0.86rem;margin-top:3px;
+  opacity:0;animation:fadeInUp 0.5s ease 0.1s forwards;}
+.stat-chip{background:var(--brown-lt);border-radius:10px;padding:10px 16px;font-size:0.87rem;color:var(--muted);
+  opacity:0;animation:fadeInUp 0.5s ease 0.15s forwards;
+  transition:transform var(--trans),box-shadow var(--trans);}
+.stat-chip:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.stat-chip strong{color:var(--brown-dk);font-size:1.08rem;}
+.add-card{background:white;border-radius:14px;box-shadow:var(--shadow);padding:26px;margin-bottom:34px;
+  opacity:0;animation:fadeInUp 0.5s ease 0.2s forwards;}
+.add-card h2{font-size:1.05rem;font-weight:700;color:var(--brown-dk);
+  margin-bottom:18px;padding-bottom:11px;border-bottom:1px solid #f0ebe3;}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.prod-sec h2{font-size:1.05rem;font-weight:700;color:var(--brown-dk);margin-bottom:18px;
+  opacity:0;animation:fadeInUp 0.5s ease 0.3s forwards;}
+@media(max-width:640px){.f2{grid-template-columns:1fr;}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="seller-page">
+  <div class="seller-top">
+    <div>
+      <h1>🏪 Seller Dashboard</h1>
+      <p>Welcome, {{ session.user }}</p>
+    </div>
+    <div class="stat-chip">📦 <strong>{{ products|length }}</strong> Products Listed</div>
+  </div>
+
+  <div class="add-card">
+    <h2>➕ Add New Product</h2>
+    <form method="POST" action="/add_product" enctype="multipart/form-data">
+      <div class="f2">
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" name="name" class="form-control" placeholder="e.g. Classic White Shirt" required>
+        </div>
+        <div class="form-group">
+          <label>Price (₹)</label>
+          <input type="number" name="price" class="form-control" placeholder="e.g. 999" min="1" required>
+        </div>
+      </div>
+      <div class="f2">
+        <div class="form-group">
+          <label>Category</label>
+          <select name="category" class="form-control" required>
+            <option value="">Select Category</option>
+            <option value="men">Men</option>
+            <option value="women">Women</option>
+            <option value="kids">Kids</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Product Image</label>
+          <input type="file" name="image" class="form-control" accept="image/*" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Upload Product →</button>
+    </form>
+  </div>
+
+  <div class="prod-sec">
+    <h2>🛍️ Your Listed Products</h2>
+    {% if products %}
+    <div class="products-grid">
+      {% for p in products %}
+      <div class="product-card">
+        <div class="img-wrap">
+          <img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.name }}">
+        </div>
+        <div class="card-body">
+          <h4>{{ p.name }}</h4>
+          <div class="price">₹{{ p.price }}</div>
+          <span style="display:inline-block;background:var(--brown-lt);color:var(--brown-dk);border-radius:6px;padding:2px 8px;font-size:0.73rem;font-weight:600;margin-bottom:10px;">{{ p.category | capitalize }}</span>
+          <a href="/delete_product/{{ p.id }}" class="btn btn-danger btn-sm" style="width:100%;justify-content:center;" onclick="return confirm('Delete this product?')">🗑️ Delete</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:52px;background:white;border-radius:16px;box-shadow:var(--shadow);">
+      <div style="font-size:3rem;margin-bottom:12px;">🏪</div>
+      <p style="color:var(--muted);">No products yet. Add your first product above!</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

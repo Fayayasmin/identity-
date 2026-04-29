@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}OTP Verification — DRESSIFY{% endblock %}
+{% block head %}
+<style>
+.auth-wrap{min-height:calc(100vh - 62px);display:flex;align-items:center;
+  justify-content:center;padding:40px 20px;
+  background:linear-gradient(135deg,#2d1e0e,#8b6f47);}
+.auth-box{background:white;border-radius:18px;padding:44px 38px;
+  width:100%;max-width:390px;box-shadow:0 20px 56px rgba(0,0,0,0.24);text-align:center;}
+.otp-icon{font-size:3.2rem;margin-bottom:14px;}
+.auth-box h2{font-size:1.4rem;font-weight:700;color:var(--text);margin-bottom:8px;}
+.auth-box p{color:var(--muted);font-size:0.87rem;margin-bottom:28px;line-height:1.65;}
+.otp-in{text-align:center;font-size:2rem;letter-spacing:0.55em;font-weight:700;
+  color:var(--brown-dk);border:2px solid var(--brown);border-radius:10px;padding:12px;}
+.otp-in:focus{outline:none;border-color:var(--brown-dk);
+  box-shadow:0 0 0 3px rgba(139,111,71,0.13);}
+.back-lk{display:block;margin-top:14px;color:var(--muted);font-size:0.84rem;text-decoration:none;}
+.back-lk:hover{color:var(--brown);}
+.info-note{margin-top:18px;background:var(--brown-lt);border-radius:9px;
+  padding:11px 13px;font-size:0.77rem;color:var(--muted);text-align:left;}
+</style>
+{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-box">
+    <div class="otp-icon">📱</div>
+    <h2>OTP Verification</h2>
+    <p>A 4-digit One-Time Password has been sent to your registered email. Enter it below to continue.</p>
+    <form method="POST">
+      <div class="form-group">
+        <input type="text" name="otp" class="form-control otp-in" placeholder="0000" maxlength="6" autocomplete="one-time-code" required autofocus>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-top:6px;">Verify & Continue →</button>
+    </form>
+    <a href="/login" class="back-lk">← Back to Login</a>
+    <div class="info-note">🔐 This is <strong>Multi-Factor Authentication (MFA)</strong> — the second factor of identity verification. Even a correct password alone is not enough to access your account.</div>
+  </div>
+</div>
+{% endblock %}

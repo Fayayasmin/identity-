@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}DRESSIFY — Modern Fashion Store{% endblock %}
+{% block head %}
+<style>
+.hero{min-height:90vh;background:linear-gradient(135deg,#2d1e0e 0%,#5a4630 45%,#8b6f47 100%);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:60px 24px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;
+  background:url("{{ url_for('static', filename='images/bg.jpg') }}") center/cover no-repeat;
+  opacity:0.12;}
+.hero::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 20%,rgba(212,184,150,0.15) 0%,transparent 50%),
+              radial-gradient(ellipse at 70% 80%,rgba(139,111,71,0.1) 0%,transparent 50%);}
+.hero-content{position:relative;z-index:1;max-width:620px;
+  opacity:0;animation:fadeInUp 0.8s ease forwards;}
+.hero-tag{display:inline-block;background:rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.85);padding:6px 18px;border-radius:20px;
+  font-size:0.78rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+  margin-bottom:22px;border:1px solid rgba(255,255,255,0.2);
+  animation:fadeIn 0.6s ease 0.2s forwards;opacity:0;}
+.hero h1{font-size:clamp(2.4rem,6vw,3.8rem);font-weight:900;color:white;
+  line-height:1.08;margin-bottom:18px;letter-spacing:-1.5px;
+  animation:fadeInUp 0.7s ease 0.3s forwards;opacity:0;}
+.hero h1 em{color:#d4b896;font-style:normal;}
+.hero p{font-size:1.08rem;color:rgba(255,255,255,0.72);margin-bottom:36px;line-height:1.75;
+  animation:fadeInUp 0.7s ease 0.5s forwards;opacity:0;}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  animation:fadeInUp 0.7s ease 0.7s forwards;opacity:0;}
+.btn-hero{padding:13px 32px;border-radius:10px;font-weight:700;font-size:0.93rem;
+  text-decoration:none;transition:all 0.22s;display:inline-block;border:none;cursor:pointer;
+  position:relative;overflow:hidden;}
+.btn-hero::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(45deg,transparent,rgba(255,255,255,0.2),transparent);
+  transform:translateX(-100%);transition:transform 0.5s;}
+.btn-hero:hover::before{transform:translateX(100%);}
+.btn-wp{background:white;color:var(--brown-dk);}
+.btn-wp:hover{background:#f5f1e8;transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,0.28);}
+.btn-wo{background:transparent;color:white;border:2px solid rgba(255,255,255,0.38);}
+.btn-wo:hover{background:rgba(255,255,255,0.12);transform:translateY(-3px);border-color:rgba(255,255,255,0.6);}
+
+/* FEATURES */
+.features{background:white;padding:64px 48px;position:relative;}
+.features::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--brown),var(--brown-md),var(--brown));}
+.sec-title{text-align:center;font-size:1.65rem;font-weight:800;color:var(--brown-dk);margin-bottom:6px;
+  opacity:0;animation:fadeInUp 0.6s ease forwards;}
+.sec-sub{text-align:center;color:var(--muted);font-size:0.9rem;margin-bottom:40px;
+  opacity:0;animation:fadeInUp 0.6s ease 0.1s forwards;}
+.features-grid{max-width:1000px;margin:auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:24px;}
+.feat-card{text-align:center;padding:28px 18px;border-radius:14px;
+  background:var(--brown-lt);transition:transform var(--trans),box-shadow var(--trans);
+  opacity:0;animation:fadeInUp 0.5s ease forwards;}
+.feat-card:nth-child(1){animation-delay:0.2s;}
+.feat-card:nth-child(2){animation-delay:0.3s;}
+.feat-card:nth-child(3){animation-delay:0.4s;}
+.feat-card:nth-child(4){animation-delay:0.5s;}
+.feat-card:hover{transform:translateY(-8px);box-shadow:0 12px 32px rgba(139,111,71,0.2);}
+.feat-icon{font-size:2.2rem;margin-bottom:11px;transition:transform var(--trans);}
+.feat-card:hover .feat-icon{transform:scale(1.15) rotate(5deg);}
+.feat-card h3{font-size:0.97rem;color:var(--brown-dk);font-weight:700;margin-bottom:6px;}
+.feat-card p{font-size:0.83rem;color:var(--muted);line-height:1.55;}
+
+/* CATEGORIES */
+.cats{padding:64px 48px;background:var(--brown-lt);position:relative;overflow:hidden;}
+.cats::before{content:'';position:absolute;top:-50%;right:-20%;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(139,111,71,0.08) 0%,transparent 70%);pointer-events:none;}
+.cat-grid{max-width:880px;margin:auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.cat-card{border-radius:14px;height:215px;display:flex;align-items:flex-end;
+  text-decoration:none;transition:transform var(--trans),box-shadow var(--trans);
+  overflow:hidden;position:relative;opacity:0;animation:fadeInUp 0.6s ease forwards;}
+.cat-card:nth-child(1){animation-delay:0.2s;}
+.cat-card:nth-child(2){animation-delay:0.35s;}
+.cat-card:nth-child(3){animation-delay:0.5s;}
+.cat-card::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.5),transparent);
+  transition:opacity var(--trans);}
+.cat-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 50px rgba(139,111,71,0.35);}
+.c1{background:linear-gradient(150deg,#8b6f47,#4a3020);}
+.c2{background:linear-gradient(150deg,#a07850,#6b4c2a);}
+.c3{background:linear-gradient(150deg,#7d5a3c,#3e2512);}
+.cat-label{padding:20px;width:100%;
+  background:linear-gradient(to top,rgba(0,0,0,0.62),transparent);position:relative;z-index:1;
+  transition:transform var(--trans);}
+.cat-card:hover .cat-label{transform:translateY(-5px);}
+.cat-emoji{font-size:1.9rem;}
+.cat-label h3{color:white;font-size:1.18rem;font-weight:800;}
+.cat-label p{color:rgba(255,255,255,0.72);font-size:0.8rem;margin-top:2px;}
+
+/* BANNER */
+.sec-banner{background:linear-gradient(135deg,#3a2510,#5a4630);
+  color:white;padding:52px 48px;text-align:center;position:relative;overflow:hidden;}
+.sec-banner::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(212,184,150,0.1) 0%,transparent 60%);}
+.sec-banner > *{position:relative;z-index:1;
+  opacity:0;animation:fadeInUp 0.6s ease forwards;}
+.sec-banner h2{font-size:1.4rem;font-weight:800;margin-bottom:8px;}
+.sec-banner p{opacity:0.72;font-size:0.88rem;margin-bottom:24px;}
+.banner-pills{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.bpill{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);
+  border-radius:30px;padding:8px 18px;font-size:0.83rem;transition:all var(--trans);}
+.bpill:hover{background:rgba(255,255,255,0.2);transform:translateY(-2px);}
+
+@media(max-width:660px){
+  .cat-grid{grid-template-columns:1fr;max-width:300px;}
+  .features,.cats{padding:40px 20px;}
+  .sec-banner{padding:36px 20px;}
+  .banner-pills{flex-direction:column;align-items:center;}
+}
+</style>
+{% endblock %}
+{% block content %}
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">✦ New Collection 2025</div>
+    <h1>Fashion That <em>Fits</em><br>Your Identity</h1>
+    <p>Discover premium Men, Women & Kids collections — with OTP-secured accounts and seamless checkout.</p>
+    <div class="hero-btns">
+      <a href="/register" class="btn-hero btn-wp">🛍️ Start Shopping</a>
+      <a href="/login" class="btn-hero btn-wo">Sign In →</a>
+    </div>
+  </div>
+</div>
+
+<section class="features">
+  <div class="sec-title">Why Choose DRESSIFY?</div>
+  <div class="sec-sub">More than just a store — a secure, smart shopping experience.</div>
+  <div class="features-grid">
+    <div class="feat-card"><div class="feat-icon">🔐</div><h3>Secure Login</h3><p>OTP-verified two-factor authentication on every login.</p></div>
+    <div class="feat-card"><div class="feat-icon">🚚</div><h3>Fast Delivery</h3><p>Quick dispatch and reliable delivery for all orders.</p></div>
+    <div class="feat-card"><div class="feat-icon">💳</div><h3>Easy Checkout</h3><p>Smooth cart-to-payment flow with instant confirmation.</p></div>
+    <div class="feat-card"><div class="feat-icon">🧾</div><h3>Order History</h3><p>Track all your past and current orders in one place.</p></div>
+  </div>
+</section>
+
+<section class="cats">
+  <div class="sec-title">Shop by Category</div>
+  <div class="sec-sub">Curated collections for everyone in the family.</div>
+  <div class="cat-grid">
+    <a href="/login" class="cat-card c1">
+      <div class="cat-label"><div class="cat-emoji">👔</div><h3>Men</h3><p>Shirts, Trousers & More</p></div>
+    </a>
+    <a href="/login" class="cat-card c2">
+      <div class="cat-label"><div class="cat-emoji">👗</div><h3>Women</h3><p>Dresses, Tops & More</p></div>
+    </a>
+    <a href="/login" class="cat-card c3">
+      <div class="cat-label"><div class="cat-emoji">🧒</div><h3>Kids</h3><p>Fun Styles for Little Ones</p></div>
+    </a>
+  </div>
+</section>
+
+<div class="sec-banner">
+  <h2>🔒 Secured by Identity Security Framework</h2>
+  <p>Your data and transactions are protected with industry-standard security.</p>
+  <div class="banner-pills">
+    <span class="bpill">✅ bcrypt Password Hashing</span>
+    <span class="bpill">✅ Email OTP (MFA)</span>
+    <span class="bpill">✅ Role-Based Access Control</span>
+    <span class="bpill">✅ Session Management</span>
+  </div>
+</div>
+
+{% endblock %}
